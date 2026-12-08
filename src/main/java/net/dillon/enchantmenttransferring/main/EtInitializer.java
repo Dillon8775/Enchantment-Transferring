@@ -21,6 +21,6 @@ public class EtInitializer implements ModInitializer {
         ModItems.initItems();
         ModItemGroups.initModItemGroups();
 
-        ModConstants.LOGGER.info("Enchantment Transferring version {} (for fabric) loaded successfully!", MOD_INFO.version().getString());
+        ModConstants.LOGGER.info("Enchantment Transferring version {} loaded successfully!", MOD_INFO.version().getString());
     }
 }

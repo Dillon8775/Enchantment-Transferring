@@ -5,7 +5,6 @@ import net.dillon.enchantmenttransferring.block.ModBlocks;
 import net.dillon.enchantmenttransferring.sound.ModSoundEvents;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.Holder;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -170,10 +169,11 @@ public class EtMenu extends ItemCombinerMenu {
                 cost += entry.getValue(); // cost = (totalTransferredEnchantments + (eachEnchantmentsLevel))
                 outputDurability /= 1.0 + (entry.getValue() * 0.1); // outputDurability = (1.0 + (eachEnchantmentLevel * 0.1)) (ex. efficiency 5 would do -> outputDurability / 1.5, fortune 3 would do -> outputDurability / 1.3)
             }
+
             // Set damage to output durability
             int newOutputDamage = output.getMaxDamage() - (int)outputDurability;
             if (!this.getDiamondSlot().hasItem()) {
-                output.setDamageValue((int)(Mth.clampedLerp(newOutputDamage, 0, output.getMaxDamage())));
+                output.setDamageValue(newOutputDamage);
             } else if (!this.getTransferToSlot().getItem().is(Items.BOOK)) {
                 cost += totalTransferredEnchantments * 2;
             }

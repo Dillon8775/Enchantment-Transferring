@@ -1,6 +1,7 @@
 package net.dillon.enchantmenttransferring.datagen;
 
 import net.dillon.enchantmenttransferring.loot.ModBlockLoot;
+import net.dillon.enchantmenttransferring.recipe.ModRecipeProvider;
 import net.dillon.enchantmenttransferring.render.ModModelProviders;
 import net.dillon.enchantmenttransferring.tag.ModBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -17,6 +18,7 @@ public class EnchantmentTransferringDataGenerator implements DataGeneratorEntryp
         pack.addProvider(ModBlockLoot::new);
         pack.addProvider(ModBlockTags::new);
         pack.addProvider(ModModelProviders::new);
+        pack.addProvider(ModRecipeProvider::new);
 
         // Dynamic Providers
         pack.addProvider(DynamicModRegistryProvider::new);

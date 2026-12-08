@@ -159,7 +159,7 @@ githubRelease {
 	owner = "Dillon8775"
 	repo = "Enchantment-Transferring"
 
-	tagName = "v${mod_version}"
+	tagName = "${mod_version}-${mc_version}"
 	releaseName = "${mod_name} ${mod_version}"
 
 	targetCommitish = project.findProperty("mc_version") ?: "main"

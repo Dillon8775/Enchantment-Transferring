@@ -3,9 +3,10 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 plugins {
 	id 'maven-publish'
 
-	alias libs.plugins.fabricLoom apply (true)
-	alias libs.plugins.curseForgeGradle apply(true)
-	alias libs.plugins.modrinthMinotaur apply(true)
+	alias libs.plugins.fabricLoom
+	alias libs.plugins.curseForgeGradle
+	alias libs.plugins.modrinthMinotaur
+	alias libs.plugins.githubRelease
 }
 
 version = project.mod_version+"_fabric-"+project.mc_version
@@ -150,4 +151,27 @@ modrinth {
 		required.project "dillon-lib"
 	}
 	environment = "client_and_server"
+}
+
+githubRelease {
+	token = project.findProperty("github.token") ?: System.getenv("GITHUB_TOKEN") ?: "none"
+
+	owner = "Dillon8775"
+	repo = "Enchantment-Transferring"
+
+	tagName = "v${mod_version}"
+	releaseName = "${mod_name} ${mod_version}"
+
+	targetCommitish = project.findProperty("mc_version") ?: "main"
+
+	generateReleaseNotes = true
+	body = rootProject.file("${changelog_file}").text
+
+	draft = false
+	prerelease = false
+	overwrite = false
+
+	releaseAssets.from(
+			tasks.named("jar")
+	)
 }

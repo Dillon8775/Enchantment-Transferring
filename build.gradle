@@ -175,3 +175,14 @@ githubRelease {
 			tasks.named("jar")
 	)
 }
+
+tasks.register('publishAll') {
+	group = 'publishing'
+	description = 'Publishes all mods to Modrinth, CurseForge, and GitHub.'
+
+	dependsOn(
+			'curseforge',
+			'modrinth',
+			'githubRelease'
+	)
+}

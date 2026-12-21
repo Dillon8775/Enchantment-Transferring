@@ -1,6 +1,6 @@
 package net.dillon.enchantmenttransferring.screen;
 
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.enchantmenttransferring.menu.EtMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
